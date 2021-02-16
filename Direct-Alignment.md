@@ -1,4 +1,4 @@
-# First you need to QC your reads: trim, remove human, remove low entropy
+## Metatranscriptome Direct Alignment
 
 ### FORMAT SAMPLE NAMES AND LIST
  * Format your sequencing files so the names have forward as 1 and reverse as 2, examples: 
@@ -47,8 +47,3 @@ Split up the files to ~50M reads per file (eg. with the "split" command), and pu
 
 Now you have high quality reads for your assembly step.<br>
 * NOTE1: _do not use these reads for read depth or expression/quantification_. Use your trimmed or raw reads.
-
-For Comparative Analysis
-* fill in the design.matrix = the sample names and which group they belong (eg. control, disease-only, drug-only, disease+drug)</h5>
-* fill in the contrast.matrix = each group and how you want them compared (eg. disease+drug vs drug-only)</h5>
-* run the R analysis, described here: https://github.com/TealFurnholm/Metatranscriptome/blob/master/Metatranscriptome_Limma_R_Analysis.ipynb
