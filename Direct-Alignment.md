@@ -1,7 +1,7 @@
 ## Metatranscriptome Direct Alignment
-This assumes that you did a single (vs paired) read sequencing. 
-If not, do this read QC: https://github.com/TealFurnholm/Teals_Strain-Level_Metagenome_Pipeline/wiki/Assembly
-And then do this alignment: https://github.com/TealFurnholm/Teals_Strain-Level_Metagenome_Pipeline/wiki/Direct-Alignment-of-Reads
+This assumes that you did a single (vs paired) read sequencing.
+<br> If not, do this read QC: https://github.com/TealFurnholm/Teals_Strain-Level_Metagenome_Pipeline/wiki/Assembly
+<br> And then do this alignment: https://github.com/TealFurnholm/Teals_Strain-Level_Metagenome_Pipeline/wiki/Direct-Alignment-of-Reads
 
 ### FORMAT SAMPLE NAMES AND LIST
  * Format your sequencing files so the names so that the [sample_name].fastq (or .fastq.gz if compressed). Examples:
@@ -14,15 +14,18 @@ And then do this alignment: https://github.com/TealFurnholm/Teals_Strain-Level_M
      <br>Toxin-10mM_T0
      <br>Toxin-10mM_T5
 
+### GET THE HUMAN GENOME
+> wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/GRCh38.p13.genome.fa.gz
+
 ### DO READ QC AND ALIGNMENT
 >     while read i;
 >           do echo -n "doing $i ";
->            
+>           
 >           #trim reads
 >           ** adjust the trim parameters as needed
 >           comics TrimmomaticSE -threads 20 -summary ${i}_trim.log \
->           ${i}.fastq.gz ${i}_T.fastq.gz ${i}_TUNP.fastq.gz \
->           ILLUMINACLIP:TruSeq3-PE.fa:2:30:10:1:true LEADING:3 TRAILING:3 MINLEN:50;
+>           ${i}.fastq.gz ${i}_T.fastq.gz \
+>           ILLUMINACLIP:TruSeq3-SE.fa:2:30:10 LEADING:3 TRAILING:3 MINLEN:50;
 >            
 >           #remove human, low entropy/repeats, and duplicates
 >           comics bbmap minid=0.90 ref=GRCh38.p13.genome.fa.gz statsfile=${i}_mapNH.log in=${i}_T.fastq.gz outu=${i}_TNH.fastq.gz;
