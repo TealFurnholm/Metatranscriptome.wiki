@@ -24,15 +24,12 @@ Run your metagenome data with my pipeline at least through "Contig Analysis".
 >           perl RemovePoly.pl ${i}_TNH.fastq.gz 100 ${i}_TNHNR.fastq.gz;
 >           comics dedupe in=${i}_TNHNR.fastq.gz out=${i}_TNHNRDD.fastq.gz;
 >           
->           comics diamond blastx \
->           -d /geomicro/data2/tealfurn/MUSCATO/URDB_PROT_REF.dmnd \
->           -q ${i}_TNHNRDD.fastq.gz \
->           -o ${i}_TNHNRDD_vs_URDB.m8 \
->           --top 0.5 --threads 20 --strand both \
->           -f 6 qseqid qlen sseqid slen qstart qend sstart send evalue pident mismatch qcovhsp scovhsp;
->           
-#need to update perl script to input contig gene info instead of URDB
->           #perl Get_Info_Matrix.pl ${i}_TNHNRDD_vs_URDB.m8 ${i};
+>           #align to contig genes
+>           comics bbmap ref=${i}_MERGED_CONTIGS_COR_GENES.fna ambig=all cigar=f idfilter=0.99 minid=0.99 idtag=t printunmappedcount=t \
+>           in=${i}_TNHNRDD.fastq.gz out=${i}_TNHNRDD.fastq.gz;
+>
+#need to modify perl script to input contig gene info instead of URDB 
+>           #perl MetaT_vs_MetaG_ALN.pl ${i}_TNHNRDD_vs_URDB.m8 ${i};
 >           
 >           #clean-up old files
 >           rm ${i}_TNH.fastq*;
