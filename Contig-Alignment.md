@@ -1,3 +1,5 @@
+Warning, I STRONGLY recommend you analyze your metatranscriptome separately from the metagenome - the organisms and genes detected can be VERY different. You can of course align your metatranscriptome reads to the metagenome genes as part of the metagenome analysis, but make sure you also look separately at the metatranscriptome itself or you'll miss things! Why? Probably many factors (eg sample prep, sequencer) but also - as of 2021 - no assembler correctly assembles reads, they cut at branches (wrong) and remove bulges/bubbles (also wrong). But I discuss this in my metagenome github page.
+
 ## !- Under Construction As Of 2-17-21 - mostly functional but final perl script needs updating
 
 ### DO METAGENOME READS QC AND ASSEMBLY
