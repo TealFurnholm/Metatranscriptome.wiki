@@ -14,8 +14,10 @@ This assumes that you did a single (vs paired) read sequencing.
      <br>Toxin-10mM_T0
      <br>Toxin-10mM_T5
 
-### GET THE HUMAN GENOME
+### GET THE HUMAN GENOME AND PERL SCRIPTS
 > wget ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/GRCh38.p13.genome.fa.gz
+> wget https://github.com/TealFurnholm/Metatranscriptome/blob/master/RemovePoly.pl
+> wget https://github.com/TealFurnholm/Metatranscriptome/blob/master/Get_Info_Matrix.pl
 
 ### DO READ QC AND ALIGNMENT
 >     while read i;
